@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+<br>
+<!-- Introduction Section -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 text-center">
+            <h2>Welcome to Our Laptop Project</h2>
+            <p>Explore the latest features of our innovative laptop project. Designed with efficiency, performance, and sustainability in mind, our laptops offer top-tier hardware and user-friendly features to make your computing experience more productive.</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="{{ static('images/laptop_feature1.jpg') }}" class="card-img-top" alt="Feature 1">
+                <div class="card-body">
+                    <h5 class="card-title">High-Performance Processor</h5>
+                    <p class="card-text">Equipped with the latest processors, our laptops offer unmatched speed and performance for all your computing needs.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="{{ static('images/laptop_feature2.jpg') }}" class="card-img-top" alt="Feature 2">
+                <div class="card-body">
+                    <h5 class="card-title">Long Battery Life</h5>
+                    <p class="card-text">Our laptops come with extended battery life, ensuring you stay productive throughout the day without needing to recharge frequently.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="{{ static('images/laptop_feature3.jpg') }}" class="card-img-top" alt="Feature 3">
+                <div class="card-body">
+                    <h5 class="card-title">Sleek and Lightweight Design</h5>
+                    <p class="card-text">With a slim and lightweight build, our laptops are perfect for professionals and students on the go, providing both portability and style.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row mt-5">
+        <div class="col-md-12 text-center">
+            <h3>Ready to Experience the Future of Computing?</h3>
+            <p>Get your hands on our laptops and take your productivity to the next level. Whether for work, study, or play, our laptops are built to fit your needs.</p>
+            <a href="/shop" class="btn btn-primary btn-lg">Shop Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

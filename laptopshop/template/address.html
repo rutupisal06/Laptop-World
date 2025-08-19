@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+
+<style>
+    h1 {
+        font-size: 30px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 30px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+    textarea {
+        resize: vertical;
+    }
+    .btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+        background-color: #0056b3;
+    }
+    .alert {
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>Submit Your Delivery Address</h1>
+            </div>
+
+            {% if error_msg %}
+                <div class="alert alert-danger">
+                    {{ error_msg }}
+                </div>
+            {% endif %}
+            
+            <form method="POST" action="">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label for="full_name">Full Name</label>
+                        <input type="text" id="full_name" name="full_name" required>
+                    </div>
+                    
+                    <div class="col-md-6 form-group">
+                        <label for="mobile">Mobile</label>
+                        <input type="text" id="mobile" name="mobile" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="col-md-6 form-group">
+                        <label for="zipcode">Zip Code</label>
+                        <input type="text" id="zipcode" name="zipcode" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    
+                    <div class="col-md-6 form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-danger">Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock main %}

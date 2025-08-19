@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+<style> 
+  h1 {
+    text-align: center;
+    color: green;
+    margin-bottom: 20px;
+  }
+  
+  .address-container {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .address-container h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .address-container p {
+    font-size: 16px;
+    margin: 5px 0;
+  }
+
+  .summary-container {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .summary-container p {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .summary-container .btn {
+    width: 100%;
+    font-size: 18px;
+  }
+</style>
+
+<div class="row m-3">
+  <!-- Delivery Address Section -->
+  <div class="col-md-9">
+    <h1>Delivery at ....</h1>
+    {% for i in address %}
+      <div class="address-container">
+        <h4>{{ i.fullname }}</h4>
+        <p>{{ i.address }}, {{ i.city }}, {{ i.pincode }}, {{ i.state }}</p>
+        <p>{{ i.mobile }}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Order Summary Section -->
+  <div class="col-md-3">
+    <div class="summary-container">
+      <p><b>Total items:</b> {{ items }}</p>
+      <p><b>Total Amount:</b> <b>{{ total }} Rs</b></p>
+      <a href="/makepayment"><button class="btn btn-warning">Make Payment</button></a>
+    </div>
+  </div>
+</div>
+
+{% endblock main %}

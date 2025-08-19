@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+
+<style>
+    #bg{
+      background-size: 1800px 900px;
+      background-repeat: no-repeat;
+      background-position: top;
+      background-attachment: fixed;
+      height: 600px;
+  }
+  
+  .colored-text {
+      color: white;
+  }
+  
+  .colored1-text {
+      color: rgb(251, 245, 245);
+  }
+  
+  h1{
+    text-align: center;
+  }
+  
+  
+  </style>
+  <div class="row" id="bg" style="background-image: url('{% static "images/laptop1.jpeg" %}')";>
+    <h1>WEL COME LAPTOP SHOP</h1>
+    <div class="col-md-4">
+        <h4 class="colored1-text">◆Category</h4><hr><br>
+        <a href="/"class="colored-text"><li>All</li></a>
+         <a href="/filterbycategory/1/" class="colored-text"><li class="li">Laptop</li></a>
+         <a href="/filterbycategory/2/" class="colored-text"><li class="li">Pc</li></a>
+          <a href="/filterbycategory/3/" class="colored-text"><li class="li">Desktope</li></a>
+          <a href="/filterbycategory/4/" class="colored-text"><li class="li">Accessories</li></a>
+          <br>
+      </div>
+      <div class="col-md-4" >
+      <h4 class="colored1-text"></li>◆Sort by price<h4><hr><br>
+        <a href="/sortbyprice/1/" class="colored-text"><li>High To LOW</li></a><br>
+        <a href="/sortbyprice/0/" class="colored-text"><li>LOW To High</li></a><br>
+        <br>
+      </div>
+      <div class="col-md-4" >
+        <h5 class="colored1-text">
+          ◆Filter By Price</h5>
+        <hr>
+        <form method="GET" action="/pricefilter/">
+        <lable class="colored-text"> <li>Min</li></lable>
+        <input type="number" class="form-control" name="min" aria-describedby="emailHelp" placeholder="max" style = "border: 2px solid #08000057;"><br>
+        
+        
+    
+        <lable class="colored-text"><li> max</li></lable>
+        <input type="number" class="form-control" name="max" placeholder="min" style = "border: 2px solid #08000057;"><br>
+        
+    
+        <button type="submit" class="btn btn-primary"> submit </button>
+        </form>
+      
+      </div>
+    </div>
+  
+  
+  <a class="navbar-brand" href="#"></a>
+    <div class="col-md-12">
+      <div class="row">
+        {% for i in products %}
+      
+  
+  
+        <div class="card p-2 m-3" style="width: 16rem; mx-auto;">
+          <div class="row" id="bg" style="background-image: url('{% static "images/laptop1.jpeg" %}')";>
+  
+          <img src="{{i.pimage.url}}" class="card-img-top" height="200px" alt="my img">
+          <div class="card-body">
+            <h5 class="card-title" style="color: white;">{{i.pname}}</h5>
+            <h5 class="card-title" style="color: white;"><strong>price:</strong>{{i.offer_price}} Rs</h5>
+            <p class="card-text" style="color: white;">{{i.descripion}}</p>
+            {% if i.category == 1 %}
+            <p class="card-text" style="color: white;"><strong>category:</strong>Laptop </p>
+  
+            {% elif i.category == 2 %}
+            <p class="card-text" style="color: white;"><strong>category:</strong>Pc</p>
+  
+            {% elif i.category == 3 %}
+            <p class="card-text" style="color: white;"><strong>category:</strong>Desktop</p>
+  
+            {% elif i.category == 4 %}
+            <p class="card-text" style="color: white;"><strong>category:</strong>Accessories</p>
+  
+            {% endif %}
+  
+            <a href="/product_details/{{i.id}}/" class="btn btn-primary">See Details</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endblock main %}

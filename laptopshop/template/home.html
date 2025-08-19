@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+<style>
+  #bg{
+    background-size: 1800px 900px;
+    background-repeat: no-repeat;
+    background-position: top;
+    background-attachment: fixed;
+    
+}
+
+.colored-text {
+    color: white;
+}
+
+.colored1-text {
+    color: rgb(251, 245, 245);
+}
+
+.home{
+  width: 100%;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  background-color: rgb(250, 246, 246);
+  z-index: 0;
+}
+
+.home .img{
+  flex: 1 1 300px;
+
+}
+
+.home .img img{
+  margin-top: 20px;
+  margin-left: 60px;
+  width: 800px;
+  height: 500px;
+}
+
+.home.context{
+  flex: 1 1 400px;
+  margin-top: 20px;
+}
+
+.context h1{
+  color: rgb(67 0 84);
+  font-weight: bold;
+  margin-left: 25px;
+  font-size: 60px;
+  text-shadow: 1px 1px 1px black;
+}
+
+.context h1 span{
+  color: rgb(67 0 84);
+  text-shadow: 1px 1px 1px black;
+}
+#span{
+  color: #ffc800;
+
+}
+
+.context p{
+  margin-left: 23px;
+}
+
+.btn{
+  margin-right: 23px;
+
+}
+
+.btn button{
+  width: 150px;
+  height: 12px;
+  background-color: rgb(67 0 84);
+  color: white;
+  border-radius:  5px;
+  border: none;
+  transition: 0.5s ase;
+  cursor: pointer;
+  width: 150px;
+  height: 50px;
+
+}
+
+.btn button:hover{
+  background-color: orange;
+  color: black;
+  border: none;
+ 
+}
+
+#product-cards{
+  margin-top: 50px;
+}
+
+#product-cards h1{
+  color: #ffc800;
+  text-shadow:  1px 1px 1px  black;
+  border-bottom: 2px solid #ffc800;
+  margin-top: 1px;
+  
+}
+
+#other-cards{
+  margin-top: 30px;
+}
+
+#other-cards .card{
+  background-color: #a9a9a9;
+}
+
+#other-cards .card h3{
+  margin-top: 30px;
+  color: black;
+  margin-left: 10px;
+  letter-spacing: 3px;
+}
+
+#other-cards .card h5{
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 18px;
+  color: black;
+  margin-left: 10px;
+  letter-spacing: 3px;
+  border-bottom: 2px solid black;
+  width: 250px;
+}
+
+#other-cards .card p{
+  margin-top: 10px;
+  font-weight: 100;
+  font-size: 15px;
+  color: black;
+  margin-left: 10px;
+  letter-spacing: 3px;
+}
+
+#shopnow{
+  width: 130px;
+  height: 30px;
+  margin-top: 10px;
+  margin-left: 10px;
+  letter-spacing: 3px;
+  color: white;
+  background-color: black;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+
+}
+
+.row1 {
+  transition: transform 0.3s ease;
+}
+
+.row1:hover {
+  transform: translateY(-10px);
+}
+
+
+#side1 h2{
+  color: #ffc800;
+  text-shadow:  1px 1px 1px  black;
+  border-bottom: 2px solid #ffc800;
+  margin-top: 1px;
+  
+}
+
+.dropdown-container {
+      display: flex;
+      justify-content: space-between; /* Aligns items in one row */
+      align-items: center;
+    }
+
+    select {
+      padding: 5px 10px;
+      font-size: 16px;
+    }
+
+   
+
+
+
+
+
+</style>
+
+<!--HOME CONTECTS-->
+
+<section class="home">
+  <div class="content">
+    <h2>Welcome To Laptop World </h2>
+    <h1><span>Laptops Products</span>
+    <br>
+    Up To <span id="span2">50%</span>Off
+    </h1>
+    
+    <p>Explore the latest features of our innovative laptop project.<br> Designed with efficiency, performance, and sustainability in<br> mind, our laptops offer top-tier hardware and user-friendly<br> features to make your computing experience more productive.</p>
+    
+  </div>
+  <div class="img">
+    <img src={% static "/images/4.jpg" %} alt="">
+  </div>
+</section>
+
+<div class="row" id="bg">
+  
+  <div class="col-md-4">
+      <h4 class="colored1-text" style="color: black;">◆Category</h4><hr><br>
+      <a href="/"class="colored-text"  style="color: black;"><li>All</li></a>
+       <a href="/filterbycategory/1/" class="colored-text"  style="color: black;"><li class="li">Laptop</li></a>
+       <a href="/filterbycategory/2/" class="colored-text"  style="color: black;"><li class="li">Desktope</li></a>
+        <a href="/filterbycategory/3/" class="colored-text"  style="color: black;"><li class="li">Accessories</li></a>
+       <a href="/filterbycategory/4/" class="colored-text"  style="color: black;"><li class="li">Gaming Laptop</li></a>
+        
+        <br>
+    </div>
+    <div class="col-md-4" >
+    <h4 class="colored1-text"  style="color: black;">◆Sort By Price<h4><hr><br>
+      <a href="/sortbyprice/1/" class="colored-text" style="color: black;"><li>High To Low</li></a><br>
+      <a href="/sortbyprice/0/" class="colored-text"  style="color: black;"><li>Low To High</li></a><br>
+      <br>
+    </div>
+    <div class="col-md-4" >
+      <h5 class="colored1-text"  style="color: black;">
+        ◆Filter By Price</h5>
+      <hr>
+      <form method="GET" action="/pricefilter/">
+      <lable class="colored-text"  style="color: black;"> <li>Min</li></lable>
+      <input type="number" class="form-control" name="min" aria-describedby="emailHelp" placeholder="Min" style = "border: 2px solid #08000057;"><br>
+      
+      
+  
+      <lable class="colored-text"  style="color: black;"><li> Max</li></lable>
+      <input type="number" class="form-control" name="max" placeholder="Max" style = "border: 2px solid #08000057;"><br>
+      
+  
+      <button type="submit" class="btn btn-primary"> Search</button>
+      </form>
+    
+    </div>
+  </div>
+
+
+<!--product cards-->
+
+
+<div class="container" id="product-cards">
+  <h1 class="text-center">PRODUCTS</h1>
+
+  <div class="row" style="margin-top: 20px;">
+  <a class="navbar-brand" href="#"></a>
+  <div class="col-md-12" >
+    <div class="row">
+      {% for i in products %}
+    
+
+
+      <div class="card p-1 m-3 mx-auto" style="width: 14rem;">
+        <div class="row1" id="bg">
+
+        <img src="{{i.pimage.url}}" class="card-img-top" height="200px" alt="my img">
+        <div class="card-body">
+          <h5 class="card-title" style="color: rgb(10, 10, 10);"><strong>Name:</strong>{{i.pname}}</h5>
+          <h5 class="card-title" style="color: #0b0b0b;"><strong>price:</strong>{{i.offer_price}} Rs</h5>
+          
+          {% if i.category == 1 %}
+          <p class="card-text" style="color: rgb(11, 11, 11);"><strong>category:</strong>Laptop </p>
+
+          {% elif i.category == 2 %}
+          <p class="card-text" style="color: rgb(17, 17, 17);"><strong>category:</strong>Desktop</p>
+
+          {% elif i.category == 3 %}
+         <p class="card-text" style="color: rgb(9, 9, 9);"><strong>category:</strong>Accessories</p>
+
+         {% elif i.category == 4 %}
+         <p class="card-text" style="color: rgb(9, 9, 9);"><strong>category:</strong>Gaming Laptop</p>
+
+         {% elif i.category == 5 %}
+         <p class="card-text" style="color: rgb(9, 9, 9);"><strong>category:</strong>Screen size 21</p>
+
+          {% endif %}
+
+          <a href="/product_details/{{i.id}}/" class="btn btn-primary">View Details</a>
+        </div>
+      </div>
+    </div><br><br><br>
+  
+      {% endfor %}
+
+
+      
+
+  
+  <div class="container" id="other-cards">
+    <div class="row">
+      <div class="col-md-6 py-3 py-md-0">
+        <div class="card">
+          <img src={% static "/images/laptoppp1.jpeg" %} alt="1" >
+          <div class="card-img-overlay">
+            <h3>Best Laptop</h3>
+            <h5>Latest Collection</h5>
+
+
+          </div>
+        </div>
+
+      </div>
+      <div class="col-md-6 py-3 py-md-0">
+        <div class="card">
+          <img src={% static "/images/laptoppp.jpeg" %} alt="1">
+          <div class="card-img-overlay">
+            <h3>Best Laptop</h3>
+            <h5>Latest Collection</h5>
+            
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="row p-5">
+    <div class="col-md-6">
+        <img src={% static "/images/laptop2.jpeg" %} alt="Laptop Shop Image" class="img-fluid">
+    </div>
+
+    <div class="col-md-6" id="side1">
+        <h2 style="text-align: center;"><b>About Us</b></h2><br>
+            <p>Welcome to the Laptop Shop! We are your one-stop destination for high-quality laptops , Desktop and accessories. Our goal is to offer you the best tech
+                 products<br> at competitive prices, along with top-notch customer service. Whether you're a student, professional, or gamer,
+                  we have the perfect laptop for you.</p>
+            <p>      Our team is dedicated to helping you find the perfect laptop that suits your needs and budget.
+                We offer various brands, from Apple to Dell, HP, Lenovo, and more.<br> Plus, we provide expert guidance on laptop specifications, performance, and more!</p>
+    </div>
+</div>
+
+  
+  
+  <!---footer-->
+  
+
+
+
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock main %}
+       
+
+
+
+
+
+
+     
+
+
+

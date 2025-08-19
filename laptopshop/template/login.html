@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+<br><br><br><br>
+
+<style>
+  body {
+    background-image: url(/static/images/img2.jpeg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+  }
+
+  #side1 h2 {
+    background-color: white;
+    border-radius: 10px;
+    margin-top: 10px;
+    color: #ffc800;
+    font-weight: bold;
+    text-shadow: 0px 1px 1px black;
+  }
+
+  #side2 input {
+    margin-top: 15px;
+    border: none;
+    border-bottom: 2px solid #ffc800;
+    width: 300px;
+  }
+
+  #side2 input::placeholder {
+    font-weight: bold;
+  }
+
+  .btn {
+    margin-right: 23px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .btn button {
+    width: 90px;
+    height: 40px;
+    background-color: rgb(67 0 84);
+    color: white;
+    border-radius: 5px;
+    border: none;
+    transition: 0.5s ease;
+    cursor: pointer;
+  }
+
+  .btn button:hover {
+    background-color: orange;
+    color: black;
+    border: none;
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-4 mt-5 mx-auto shadow-lg p-3 mb-5 bg-body-tertiary rounded" id="side1" style="border: 1px solid red;">
+      <h2 style="text-align: center;">Login Here</h2>
+      <form method="POST">
+        {% if error_msg %}
+          <div class="alert alert-danger">
+            {{ error_msg }}
+          </div>
+        {% endif %}
+
+        {% csrf_token %}
+        <div class="mb-3" id="side2" style="text-align: center;">
+          <input type="text" placeholder="Enter Your Username" name="uname" style="text-align: center;"><br>
+        </div>
+        <div class="mb-3" id="side2" style="text-align: center;">
+          <input type="password" placeholder="Enter Your Password" name="upass" style="text-align: center;">
+        </div>
+
+        <div class="btn">
+          <button>Log In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<br><br><br><br>
+
+{% endblock main %}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <title>index</title>
+</head>
+        <style>
+              
+
+
+           .col-md-3{
+              box-shadow: 2px ;
+           }
+           
+           *{
+            margin: 0px;
+            padding: 0px;
+            font-family: century;
+        }
+
+
+        
+        
+        ul{
+            float: right;
+            list-style-type: none;
+            margin-top: 5px;
+            min-height: 5px;
+            margin-right: 80px;
+            font-size: 17px;
+        }
+        
+        ul li{
+            display: inline-block;
+        }
+        
+        ul li a{
+            text-decoration: none;
+            color: #f5e9e9;
+            padding: 8px, 100px;
+            border: 9px solid transparent;
+            transition: 0.80 ease;
+        }
+        
+        ul li a:hover{
+            background-color: #ba85b9;
+            color: #000;
+        }
+        
+        ul li.active a{
+            background-color: #fff;
+            color: #000;
+        }
+        
+        .title{
+            position: absolute;
+            top: 47%;
+            left: 37%;
+            
+        }
+
+        span{
+          color: orange;
+        }
+   </style>
+        </head>
+  
+  <body>
+
+
+
+  <div class="container-fluid">
+    
+    <div class="row">
+        <nav class="navbar navbar-expand-lg bg-body-sbtl" style="background-color:hsl(300, 56%, 98%);">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#"><span id="span">L</span>aptop<span>World</span> </a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/"><b>HOME</b></a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/about"><b>ABOUT US</b></a>
+                  </li>
+                
+
+                
+                  
+
+
+                  {% if request.user.is_authenticated %}
+                
+                
+                  <li class="nav-item">
+                    <a class="nav-link" href="/logout"><b>LOGOUT</b></a>
+                  </li>
+
+                <li><a class="nav-link" href="#" style="color: black;"><b>WELCOME: {{request.user.username}}</b></a></li>
+                  
+                  {% else %}
+
+                  <li class="nav-item">
+                    <a class="nav-link" href="/loginn"><b>LOGIN</b></a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link" href="/register"><b>REGISTER</b></a>
+                  </li>
+
+                  
+
+                  {% endif %}
+
+                 
+                  
+                  <li class="nav-item">
+                    <a class="nav-link" href="/contact"><b>CONTACT </b></a>
+                  </li>
+
+                  
+
+      
+                  
+                  
+                </form>
+              </div>
+            </div>
+            
+          </nav>       
+    </div>

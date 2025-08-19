@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static%}
+
+{% block main %}
+<style>
+  body{
+      background-color: rgb(14, 92, 113);
+      background-image: url(/static/images/laptop1.jpeg);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+
+      
+  }
+</style>
+<div class="container-fliud">
+  <div class="row">
+      <div class="col-md-4 mt-4 mx-auto  shadow-lg p-3 mb-5 bg-body-tertiary rounded" style="border: 1px solid red;">
+          <h2 style="text-align: center;" > Register Here </h2>
+          <form method="POST"  >
+              <div class="mb-3">
+                <label for="Username" class="form-label">Username</label>
+                <input type="email" class="form-control" name="uname" placeholder="Enter username" required>
+
+              </div>
+
+              <div class="mb-3">
+                  <label for="Username" class="form-label">Email</label>
+                  <input type="email" class="form-control" name="uemail" placeholder="Enter Password" required>
+                </div>
+
+
+              <div class="mb-3">
+                <label for="Password" class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Enter password" name="upass">
+              </div>
+
+              <div class="mb-3">
+                  <label for="Password" class="form-label"> confirm Password</label>
+                  <input type="password" class="form-control" placeholder="Re-Enter password" name="upass">
+                </div>
+
+              
+              <button type="submit" style="margin-left: 140px;" class="btn btn-danger">Register</button>
+              <a href="login.html" style="text-decoration: none;">Alredy Register?</a>
+            </form>
+      </div>
+  </div>
+</div>
+
+
+
+
+
+{% endblock main%}

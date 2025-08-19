@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+
+<h2 class="text-center">Password Reset</h2>
+<div class="col-md-4 mx-auto mt-5 shadow-lg p-3 mb-5 bg-body-tertiary rounded" style="border: 1px solid red;">
+
+  <h3 class="text-center">Enter your reset password</h3>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    {% if error_msg %}
+      <div class="alert alert-danger">
+        {{ error_msg }}
+      </div>
+    {% endif %}
+
+    <div class="input2 text-center">
+      <input type="email" name="email" placeholder="Enter your password" required style="text-align: center;"><br><br>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <button type="submit"  style="text-align: center;">Send Password Reset Link</button>
+    </div>
+  </form>
+
+  <a href="/login" style="text-decoration: none;">
+    <div class="a text-center">Back to Login</div>
+  </a>
+</div>
+
+{% endblock %}
